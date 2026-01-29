@@ -1,6 +1,6 @@
 # LLM Classification Finetuning — NLP решение (DeBERTaV3 reward model)
 
-Это репозиторий-проект (под GitHub) для Kaggle соревнования **LLM Classification Finetuning**: по `prompt` и двум ответам (`response_a`, `response_b`) предсказать вероятность:
+Это репозиторий-проект для Kaggle соревнования **LLM Classification Finetuning**: по `prompt` и двум ответам (`response_a`, `response_b`) предсказать вероятность:
 - `winner_model_a`
 - `winner_model_b`
 - `winner_tie`
@@ -16,8 +16,7 @@
 - Сливаем эмбеддинги (конкатенация + разница + произведение) и классифицируем в 3 класса.
 - Добавлена **аугментация против position bias**: дублируем датасет со swapped A/B и меняем метку A<->B (tie остаётся tie).
 
-Реализация сделана на **KerasHub / KerasNLP** (предобученные чекпойнты лежат в Kaggle Models и обычно доступны в Kaggle notebook даже при отключенном интернете).
-
+Реализация сделана на **KerasHub / KerasNLP**
 ## Структура
 
 - `notebooks/deberta_siamese_keras_hub.ipynb` — ноутбук для Kaggle (тренировка + инференс + `submission.csv`).
@@ -43,7 +42,6 @@
 
 ## Заметки
 
-- Логистическая регрессия **не используется** — это NLP решение с fine-tuning трансформера.
 - Если `from_preset()` по какой-то причине не находит веса, в коде есть fallback на Kaggle-handle вида:
   `kaggle://keras/deberta_v3/keras/deberta_v3_small_en`.
 
